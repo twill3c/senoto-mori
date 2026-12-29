@@ -129,6 +129,11 @@ if (!reserve) {
   if (!/<button[^>]*type="submit"/.test(html)) {
     failures.push("/reserve に submit ボタンが無い");
   }
+  // G-18: JS 無しの送信(N-06)は、焼いた HTML のキーと送信先で計算したキーが一致して初めて
+  // 結果が出る。既定のキーは関数名から作られ、Cloudflare 向けの再バンドルで変わってしまう
+  if (!html.includes('name="$ACTION_KEY" value="p/reserve"')) {
+    failures.push("/reserve のフォームのキーが固定されていない(JS 無しの送信結果が表示されなくなる)");
+  }
   if (!html.includes("予約は成立しません")) {
     failures.push("/reserve のフォーム脇に「予約は成立しません」の注記が無い");
   }

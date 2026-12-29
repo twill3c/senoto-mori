@@ -6,7 +6,7 @@ import { OG_PALETTE, OG_SIZE, ogParams } from "@/lib/og";
 // 何を書くかは @/lib/og の純関数が決めていて、テスト(T-161)はそちらを見ている。
 // ここは描くだけ。画像に使える CSS は限られるので、凝ったことはしない。
 
-export const runtime = "edge";
+// edge ランタイムは宣言しない。OpenNext の Cloudflare 版が載せられないため(T-211)
 
 // 色は @/lib/og の OG_PALETTE から。ImageResponse は CSS 変数を解釈しないので
 // 値そのものを持つしかないが、globals.css との一致は T-161e が見張っている

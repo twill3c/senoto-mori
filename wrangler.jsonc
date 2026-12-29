@@ -1,0 +1,21 @@
+{
+  // 公開先は Cloudflare Workers。季節表示の焼き直し(ISR)と予約の Server Action があるので、
+  // 静的なファイルだけでなく OpenNext が作るプログラムも動かす
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "senoto-mori",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // ここを変えるときは src/lib/jsonld.ts の SITE_URL も変える(T-210 が照合する)
+  "routes": [{ "pattern": "senoto-mori.8peaksstudio.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // ISR の焼き直しで自分自身を呼ぶ。service は上の name と同じにする
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "senoto-mori" }],
+  // 焼いたページの置き場。予約の入力は保存しない
+  "kv_namespaces": [
+    { "binding": "NEXT_INC_CACHE_KV", "id": "b116d55385b245afa44294882100c5c5" }
+  ]
+}

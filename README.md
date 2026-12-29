@@ -6,7 +6,7 @@ Web サイト制作のポートフォリオとしてつくっています。
 > **この施設は実在しません。** 予約は成立せず、掲載している所在地・料金・区画・お知らせは
 > すべて架空です。フッタ・`/about`・`/reserve` の三か所に同じ注記を置いています。
 
-本番: https://senoto-mori.vercel.app ／ 設計の正本: [SPEC.md](SPEC.md) ／ 検証の正本: [TEST_SPEC.md](TEST_SPEC.md)
+本番: https://senoto-mori.8peaksstudio.com ／ 設計の正本: [SPEC.md](SPEC.md) ／ 検証の正本: [TEST_SPEC.md](TEST_SPEC.md)
 
 ## 何をしているサイトか
 
@@ -81,6 +81,10 @@ npm run build
 npm run verify       # 出荷 HTML に対するゲート(要 build)
 npm run check        # 上を全部まとめて回す(typecheck → test → build → verify)
 
+npm run cf:build     # Cloudflare Workers 向けにビルド(OpenNext)
+npm run cf:preview   # 手元の Workers 環境で確認(要 cf:build)
+npm run cf:deploy    # 公開(要 cf:build)
+
 node scripts/gen-holidays.mjs   # 祝日表の再生成(原本を更新したときだけ)
 ```
 
@@ -113,7 +117,7 @@ logs/loops/     ループログ
 | L3 | 予約フォーム(Server Actions + zod)・空きカレンダー・オフシーズン表示・Route Handler(ISR) | 完了 |
 | L4 | 仕上げ — MDX ジャーナル・OG 画像・JSON-LD・sitemap・配色のコントラスト・本番公開 | 完了 |
 
-## 実測(2026-08-27・本番)
+## 実測(2026-08-27・当時の本番 Vercel)
 
 Lighthouse はアクセシビリティ・ベストプラクティス・SEO が全ページ 100。
 パフォーマンスは `/guide` 100 / `/stay` 97 / `/reserve` 95 / `/` 89–94 で、

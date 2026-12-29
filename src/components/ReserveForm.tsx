@@ -70,7 +70,9 @@ export function ReserveForm({
   date: string;
   onDateChange: (dateISO: string) => void;
 }) {
-  const [state, action, pending] = useActionState(submitReservation, INITIAL_STATE);
+  // 第 3 引数は JS 無しの送信(N-06)のため。省くと結果の照合が関数名に頼ることになり、
+  // Cloudflare 向けの再バンドルで名前が変わって、確認もエラーも出なくなる(G-18)
+  const [state, action, pending] = useActionState(submitReservation, INITIAL_STATE, "/reserve");
   const season = seasonRange(year);
   const v = state.values;
   const e = state.errors;

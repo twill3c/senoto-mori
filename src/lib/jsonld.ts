@@ -10,7 +10,7 @@ import { PITCHES, SITE_TYPES, type SiteType } from "@/data/sites";
 import { PITCH_FEE } from "@/data/pricing";
 import { SEASON } from "@/lib/season";
 
-export const SITE_URL = "https://senoto-mori.vercel.app";
+export const SITE_URL = "https://senoto-mori.8peaksstudio.com";
 
 export interface CampgroundJsonLd {
   "@context": string;
