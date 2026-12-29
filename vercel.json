@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://senoto-mori.8peaksstudio.com/:path*",
+      "permanent": true
+    }
+  ]
+}

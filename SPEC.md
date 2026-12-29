@@ -140,6 +140,7 @@ localhost での 92–93 は計測環境の産物だった。**一度の計測�
 - ISR(N-04)で焼いたページは KV に置き、期限が切れたら Worker が自分自身を呼んで焼き直す
 - 予約の入力は KV を含めどこにも保存しない(F-09)
 - edge ランタイムは宣言しない(OpenNext の Cloudflare 版が載せられない)
+- 旧アドレス(senoto-mori.vercel.app)は `vercel.json` で同じパスへ恒久転送する。Vercel は `main` への push で自動公開される
 
 ## 5. 品質基準(ゲート)
 
