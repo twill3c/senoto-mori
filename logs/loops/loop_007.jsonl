@@ -6,3 +6,7 @@
 {"v": "1.2", "ts": "2026-12-29T11:01:30+09:00", "project": "senoto-mori", "loop_id": "loop_007", "event": "stage_end", "data": {"stage": 4, "stage_name": "実装", "result": "pass"}}
 {"v": "1.2", "ts": "2026-12-29T11:01:30+09:00", "project": "senoto-mori", "loop_id": "loop_007", "event": "stage_end", "data": {"stage": 5, "stage_name": "検証", "result": "pass"}}
 {"v": "1.2", "ts": "2026-12-29T11:01:31+09:00", "project": "senoto-mori", "loop_id": "loop_007", "event": "stage_end", "data": {"stage": 6, "stage_name": "文書同期", "result": "pass"}}
+{"v": "1.2", "ts": "2026-12-29T11:01:32+09:00", "project": "senoto-mori", "loop_id": "loop_007", "event": "commit", "data": {"sha": "1f20d3d", "kind": "feat", "note": "Cloudflare Workers へ移植"}}
+{"v": "1.2", "ts": "2026-12-29T11:01:33+09:00", "project": "senoto-mori", "loop_id": "loop_007", "event": "stage_end", "data": {"stage": 7, "stage_name": "完了", "result": "pass"}}
+{"v": "1.2", "ts": "2026-12-29T11:01:42+09:00", "project": "senoto-mori", "loop_id": "loop_007", "event": "failure", "data": {"code": "TOOL-ENV", "severity": "S2", "detected_stage": 5, "introduced_stage": 4, "resolution": "retry", "summary": "JS 無しの予約送信が Workers 上でだけ結果を出さなかった。useActionState の既定キーが関数名に依存し、再バンドルで変わるため。permalink で固定し G-18 を追加。初回の記録は LL-04 で拒否され、完了後に入れ直した"}}
+{"v": "1.2", "ts": "2026-12-29T11:01:43+09:00", "project": "senoto-mori", "loop_id": "loop_007", "event": "loop_end", "data": {"outcome": "success", "failure_count": 2, "summary": "Cloudflare Workers へ移植し公開。30 パスの本文が Vercel 版と一致。Vercel 版は残し、GitHub へは未 push"}}
