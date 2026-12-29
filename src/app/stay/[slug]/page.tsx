@@ -78,7 +78,7 @@ export default async function PitchTypePage({
       </div>
 
       <div className="notice">
-        <strong>この区画の弱点</strong>
+        <strong>先に知ってほしいこと</strong>
         <br />
         {t.caveat}
       </div>

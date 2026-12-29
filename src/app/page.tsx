@@ -4,7 +4,7 @@ import { SeasonBanner } from "@/components/SeasonBanner";
 import { guideTable } from "@/data/climate";
 import { SITE_TYPES, type SiteType } from "@/data/sites";
 import { routeOf } from "@/lib/routes";
-import { seasonRange, toISODate } from "@/lib/season";
+import { monthDayJa, seasonRange, toISODate } from "@/lib/season";
 
 // ISR。季節の表示が「今日」に依存するので、一時間ごとに焼き直す(F-08 / N-04)
 export const revalidate = 3600;
@@ -78,8 +78,8 @@ export default function Home() {
           月ごとの気温は <Link href="/guide">はじめての方へ</Link> に一覧があります。
         </p>
         <p>
-          営業は {season.from.replace(/^\d{4}-/, "").replace("-", " 月 ")} 日から{" "}
-          {season.to.replace(/^\d{4}-/, "").replace("-", " 月 ")} 日まで。
+          営業は {monthDayJa(season.from)}から{" "}
+          {monthDayJa(season.to)}まで。
           冬季は閉場します。料金の考え方は <Link href="/price">料金</Link>、
           申し込みは <Link href="/reserve">予約</Link> から。
         </p>

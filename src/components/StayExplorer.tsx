@@ -15,7 +15,7 @@ import { PITCH_FEE } from "@/data/pricing";
 import { dayAvailability, typeLabel, type PitchStatus } from "@/lib/availability";
 import { FILTERS, applyFilters, type FilterKey } from "@/lib/filters";
 import { formatYen, isPeak, peakReason } from "@/lib/pricing";
-import { isOpenDate, seasonRange } from "@/lib/season";
+import { isOpenDate, monthDayJa, seasonRange } from "@/lib/season";
 import "./explorer.css";
 
 const TYPE_ORDER: SiteType[] = ["seoto", "komore", "hidamari", "solo", "takibi"];
@@ -71,7 +71,7 @@ export function StayExplorer({ year }: { year: number }) {
           />
           <p className="explorer__hint">
             {date === ""
-              ? `選ぶと空きが図に出ます(${year} 年は ${season.from} 〜 ${season.to})`
+              ? `選ぶと空きが図に出ます(${year} 年は ${monthDayJa(season.from)} 〜 ${monthDayJa(season.to)})`
               : dateUsable
                 ? isPeak(date)
                   ? `繁忙期です(${peakReason(date)})`

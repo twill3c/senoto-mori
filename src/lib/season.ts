@@ -31,6 +31,12 @@ export function toISODate(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
+/** 画面に出す月日。"2026-04-18" も "04-18" も「4 月 18 日」にする */
+export function monthDayJa(iso: string): string {
+  const [m, d] = iso.slice(-5).split("-").map(Number);
+  return `${m} 月 ${d} 日`;
+}
+
 /** 月日だけを 4 桁の数に潰して範囲比較する(0418 ≤ x ≤ 1130) */
 function monthDayKey(month: number, day: number): number {
   return month * 100 + day;

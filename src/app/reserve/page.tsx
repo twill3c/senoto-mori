@@ -7,7 +7,7 @@ import { PITCH_FEE } from "@/data/pricing";
 import { formatYen } from "@/lib/pricing";
 import { routeOf } from "@/lib/routes";
 import { buildMonth } from "@/lib/calendar";
-import { seasonRange, SEASON, seasonPhase, toISODate } from "@/lib/season";
+import { monthDayJa, seasonRange, SEASON, seasonPhase, toISODate } from "@/lib/season";
 
 // ISR。既定の月を「今日」から決めるため、一時間ごとに焼き直す(N-04)
 export const revalidate = 3600;
@@ -44,8 +44,8 @@ export default function ReservePage() {
       <h2>受付の流れ</h2>
       <div className="prose">
         <p>
-          営業は {season.from.replace(/^\d{4}-/, "").replace("-", " 月 ")} 日から{" "}
-          {season.to.replace(/^\d{4}-/, "").replace("-", " 月 ")} 日まで。
+          営業は {monthDayJa(season.from)}から{" "}
+          {monthDayJa(season.to)}まで。
           その年のご予約は {SEASON.bookingOpen.month} 月 {SEASON.bookingOpen.day} 日から
           お受けします。焚火学舎の 4 区画だけは、ブッシュクラフト講習の受講が条件です。
         </p>

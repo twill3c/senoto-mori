@@ -5,6 +5,7 @@ import { AC_FEE, MAX_HEADS_PER_PITCH, PEAK_RANGES, PERSON_FEE, PITCH_FEE } from 
 import { SITE_TYPES, type SiteType } from "@/data/sites";
 import { formatYen } from "@/lib/pricing";
 import { routeOf } from "@/lib/routes";
+import { monthDayJa } from "@/lib/season";
 
 const route = routeOf("/price");
 export const metadata: Metadata = { title: route?.title, description: route?.lede };
@@ -88,7 +89,7 @@ export default function PricePage() {
               <tr key={r.label}>
                 <th>{r.label}</th>
                 <td>
-                  {r.from.replace("-", " 月 ")} 日 〜 {r.to.replace("-", " 月 ")} 日
+                  {monthDayJa(r.from)} 〜 {monthDayJa(r.to)}
                 </td>
               </tr>
             ))}
@@ -98,7 +99,7 @@ export default function PricePage() {
             </tr>
             <tr>
               <th>祝前日</th>
-              <td>国民の祝日の前日(内閣府の公表する祝日にもとづきます)</td>
+              <td>国民の祝日の前日(祝日は内閣府の発表のとおりです)</td>
             </tr>
           </tbody>
         </table>

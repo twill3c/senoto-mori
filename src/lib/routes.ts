@@ -28,7 +28,7 @@ const STATIC_ROUTES: readonly Route[] = [
   {
     path: "/stay/:slug",
     title: "区画の詳細",
-    lede: "区画タイプごとの地面・広さ・向き・弱点。",
+    lede: "区画タイプごとの地面・広さ・向きと、先に知ってほしいこと。",
     group: "stay",
   },
   {
@@ -64,7 +64,7 @@ const STATIC_ROUTES: readonly Route[] = [
   {
     path: "/price",
     title: "料金",
-    lede: "区画料と人数料は別建て。繁忙期の判定基準まで開示しています。",
+    lede: "区画ごとの料金に、人数分の料金を足します。繁忙期の決め方も載せています。",
     group: "plan",
   },
   {

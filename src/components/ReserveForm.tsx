@@ -13,7 +13,7 @@ import { INITIAL_STATE } from "@/lib/reserve-state";
 import { SITE_TYPES, type SiteType } from "@/data/sites";
 import { MAX_NIGHTS } from "@/lib/reservation";
 import { formatYen } from "@/lib/pricing";
-import { seasonRange } from "@/lib/season";
+import { monthDayJa, seasonRange } from "@/lib/season";
 import "./form.css";
 
 const TYPE_ORDER: SiteType[] = ["seoto", "komore", "hidamari", "solo", "takibi"];
@@ -201,7 +201,7 @@ export function ReserveForm({
       <Field
         id="dateISO"
         label="到着日"
-        hint={`${season.from} 〜 ${season.to} の間でお選びください`}
+        hint={`${monthDayJa(season.from)} 〜 ${monthDayJa(season.to)} の間でお選びください`}
         error={e.dateISO}
       >
         <input

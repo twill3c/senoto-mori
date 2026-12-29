@@ -1,0 +1,2 @@
+{"v": "1.2", "ts": "2026-12-29T12:21:19+09:00", "project": "senoto-mori", "loop_id": "loop_008", "event": "loop_start", "data": {"goal": "瀬音の杜の文章を見直す（日付の表記、分かりにくい言葉、事実と違う記述）", "spec_refs": ["F-13"], "scaffold_version": "1.13.0", "agent": "claude-opus-5-6"}}
+{"v": "1.2", "ts": "2026-12-29T12:21:19+09:00", "project": "senoto-mori", "loop_id": "loop_008", "event": "failure", "data": {"code": "GEN-LOGIC", "severity": "S3", "detected_stage": 2, "introduced_stage": 4, "resolution": "retry", "summary": "写真が 1 枚も無いのに、この場についてのページが「写真も架空」と書いていた。架空の注記の文を書いたあと写真の章を足し、突き合わせていなかった"}}

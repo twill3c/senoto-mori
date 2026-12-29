@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Page } from "@/components/Page";
 import { routeOf } from "@/lib/routes";
-import { seasonRange } from "@/lib/season";
+import { monthDayJa, seasonRange } from "@/lib/season";
 
 const route = routeOf("/access");
 export const metadata: Metadata = { title: route?.title, description: route?.lede };
@@ -42,8 +42,8 @@ export default function AccessPage() {
       <h2>冬季</h2>
       <div className="prose">
         <p>
-          {season.to.replace(/^\d{4}-/, "").replace("-", " 月 ")} 日で閉場し、
-          翌年の {season.from.replace(/^\d{4}-/, "").replace("-", " 月 ")} 日まで開けません。
+          {monthDayJa(season.to)}で閉場し、
+          翌年の {monthDayJa(season.from)}まで開けません。
           標高 1,050 m では 12 月から 3 月にかけて路面が凍り、水道も止まるためです。
         </p>
         <p>

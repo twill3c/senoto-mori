@@ -35,7 +35,7 @@ export default function GuidePage() {
       <h2>朝、どれくらい冷えるか</h2>
       <div className="prose">
         <p>
-          標高 {SITE_ELEVATION_M.toLocaleString("ja-JP")} m です。当地の値は、甲府の日最低気温の
+          標高 {SITE_ELEVATION_M.toLocaleString("ja-JP")} m です。ここの値は、甲府の日最低気温の
           平年値から一律 {ELEVATION_OFFSET_C} ℃ を引いたものを目安として出しています。
           あくまで平年値なので、実際の朝はこれより数度低いことがあります。
         </p>
