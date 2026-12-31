@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Page } from "@/components/Page";
 import { PITCH_FEE } from "@/data/pricing";
 import { SITE_TYPES, pitchesOfType, type SiteType } from "@/data/sites";
+import { metaDescription } from "@/lib/meta";
 import { ogUrl } from "@/lib/og";
 import { formatYen } from "@/lib/pricing";
 
@@ -27,7 +28,7 @@ export async function generateMetadata({
   return t
     ? {
         title: t.name,
-        description: t.lede,
+        description: metaDescription(t.lede),
         openGraph: { images: [ogUrl({ kind: "pitch", slug })] },
       }
     : {};

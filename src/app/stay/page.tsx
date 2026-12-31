@@ -3,10 +3,11 @@ import Link from "next/link";
 import { Page } from "@/components/Page";
 import { StayExplorer } from "@/components/StayExplorer";
 import { PITCHES, SITE_TYPES, type SiteType } from "@/data/sites";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 
 const route = routeOf("/stay");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 const TYPE_ORDER: SiteType[] = ["seoto", "komore", "hidamari", "solo", "takibi"];
 

@@ -6,7 +6,7 @@ import { journalRoutes } from "@/content/journal";
 export interface Route {
   path: string;
   title: string;
-  /** ページ冒頭とメタ description に使う一文 */
+  /** ページ冒頭に使う一文。メタ description には lib/meta.ts で架空の断りを添えて使う */
   lede: string;
   /** 大分類。ナビのまとまり */
   group: "top" | "stay" | "play" | "plan" | "about";

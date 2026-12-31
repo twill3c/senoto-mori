@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page } from "@/components/Page";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 
 const route = routeOf("/faq");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 const QA: [string, string][] = [
   ["何時から入れますか", "チェックインは 13 時、チェックアウトは翌 11 時です。繁忙期以外は、空きがあれば 500 円で 10 時まで延長できます。"],

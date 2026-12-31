@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Page } from "@/components/Page";
 import { SeasonBanner } from "@/components/SeasonBanner";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 import { SEASON, nextOpening } from "@/lib/season";
 
 const route = routeOf("/preview/offseason");
 export const metadata: Metadata = {
   title: route?.title,
-  description: route?.lede,
+  description: metaDescription(route?.lede),
   robots: { index: false },
 };
 

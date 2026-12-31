@@ -91,7 +91,7 @@ Web サイトを、ポートフォリオとして制作する。一般的なキ�
 | F-10 | アクセス(中央道須玉/長坂 IC・小海線甲斐大泉駅・冬タイヤ) | should | L1 骨格 / L4 中身 |
 | F-11 | フィールドノート(MDX のルートセグメント・一覧は `src/content/journal.ts`) | should | L4 ✅ |
 | F-12 | FAQ | should | L4 |
-| F-13 | **架空である旨の明示**をフッタ・`/about`・予約フォーム上部の 3 箇所に置く | must | **L1** |
+| F-13 | **架空である旨の明示**をフッタ・`/about`・予約フォーム上部の 3 箇所に置く。検索結果に出る題名と紹介文にも、全ページで入れる(`src/lib/meta.ts`) | must | **L1** |
 | F-14 | フリート共通フッタ(koho-lens 準拠 5 項目・下部固定) | must | **L1** |
 | F-15 | 区画別 OG 画像の動的生成(`next/og`。`@vercel/og` の追加インストールは不要だった) | should | L4 ✅ |
 | F-16 | 構造化データ JSON-LD(schema.org Campground)。**架空である旨を `disambiguatingDescription` にも入れる** | should | L4 ✅ |

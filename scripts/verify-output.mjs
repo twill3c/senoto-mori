@@ -43,6 +43,23 @@ if (files.length === 0) {
 
 const failures = [];
 
+/** 検索結果に出る題名か紹介文に「架空」が無ければ、その名前を返す(T-163)。
+ *  title は body の SVG にもあるので head の中だけを見る。404 は Next が既定の題名を足すため、どれか 1 つに有ればよい */
+function unlabelled(html) {
+  const head = html.split("</head>")[0];
+  const titles = [...head.matchAll(/<title>([^<]*)<[/]title>/g)].map((m) => m[1]);
+  const desc = /<meta name="description" content="([^"]*)"/.exec(head)?.[1] ?? "";
+  const bad = [];
+  if (!titles.some((s) => s.includes("架空の"))) bad.push("題名");
+  if (!desc.includes("架空")) bad.push("紹介文");
+  return bad;
+}
+// 検査そのものの対照。捕まえるべき例と、撃ってはならない例
+const sample = (t, d) =>
+  `<head><title>${t}</title><meta name="description" content="${d}"/></head><title>架空の</title>`;
+if (unlabelled(sample("瀬音の杜", "渓流沿いの森")).length !== 2) failures.push("T-163 の検査が働いていない");
+if (unlabelled(sample("架空の宿", "架空です")).length !== 0) failures.push("T-163 の検査が正しい例を落とす");
+
 // ── 全ページ共通(G-08 / F-13)
 for (const f of files) {
   const html = readFileSync(f, "utf8");
@@ -58,6 +75,8 @@ for (const f of files) {
   }
 
   if (!html.includes("架空")) failures.push(`${f}: 架空である旨の注記が無い`);
+  const bad = unlabelled(html);
+  if (bad.length) failures.push(`${f}: ${bad.join("と")}に架空と書いていない`);
 }
 
 // ── G-01: 出荷された /stay の場内図に、区画データの ID が過不足なく載っているか。

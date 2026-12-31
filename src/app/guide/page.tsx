@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Page } from "@/components/Page";
 import { ELEVATION_OFFSET_C, SITE_ELEVATION_M, guideTable } from "@/data/climate";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 
 const route = routeOf("/guide");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 const MONTH_LABEL = (m: number) => `${m} 月`;
 

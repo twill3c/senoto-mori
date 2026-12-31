@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Page } from "@/components/Page";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 
 const route = routeOf("/play/mtb");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 const TRAILS = [
   { name: "草原まわり", level: "初級", km: 2.1, up: 40, note: "場内だけで完結します。子どもの練習に使われることが多い一本" },

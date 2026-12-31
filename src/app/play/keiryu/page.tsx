@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page } from "@/components/Page";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 
 const route = routeOf("/play/keiryu");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 export default function KeiryuPage() {
   return (

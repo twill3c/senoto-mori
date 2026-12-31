@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page } from "@/components/Page";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 import { monthDayJa, seasonRange } from "@/lib/season";
 
 const route = routeOf("/access");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 export default function AccessPage() {
   const season = seasonRange(2026);

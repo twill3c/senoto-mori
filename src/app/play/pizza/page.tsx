@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Page } from "@/components/Page";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 
 const route = routeOf("/play/pizza");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 const STEPS = [
   ["16:00", "火入れ", "薪をくべ始めます。窯の温度が上がるまで、ここから 2 時間ほどかかります"],

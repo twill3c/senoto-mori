@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page } from "@/components/Page";
+import { metaDescription } from "@/lib/meta";
 import { ROUTES, routeOf } from "@/lib/routes";
 
 const route = routeOf("/play");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 const SEASONS: Record<string, string> = {
   "/play/keiryu": "3 月解禁 — 9 月末禁漁",

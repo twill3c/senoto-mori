@@ -4,6 +4,7 @@ import "@/components/shell.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { campgroundJsonLd, SITE_URL } from "@/lib/jsonld";
+import { metaDescription, SITE_TITLE } from "@/lib/meta";
 import { ogUrl } from "@/lib/og";
 import { routeOf } from "@/lib/routes";
 
@@ -11,11 +12,8 @@ const top = routeOf("/");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "瀬音の杜 — 八ヶ岳南麓 渓流キャンプフィールド",
-    template: "%s — 瀬音の杜",
-  },
-  description: top?.lede,
+  title: SITE_TITLE,
+  description: metaDescription(top?.lede),
   openGraph: {
     type: "website",
     locale: "ja_JP",

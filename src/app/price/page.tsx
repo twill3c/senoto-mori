@@ -4,11 +4,12 @@ import { Page } from "@/components/Page";
 import { AC_FEE, MAX_HEADS_PER_PITCH, PEAK_RANGES, PERSON_FEE, PITCH_FEE } from "@/data/pricing";
 import { SITE_TYPES, type SiteType } from "@/data/sites";
 import { formatYen } from "@/lib/pricing";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 import { monthDayJa } from "@/lib/season";
 
 const route = routeOf("/price");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 const TYPE_ORDER: SiteType[] = ["seoto", "komore", "hidamari", "solo", "takibi"];
 

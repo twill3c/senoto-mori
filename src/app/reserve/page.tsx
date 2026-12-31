@@ -5,6 +5,7 @@ import { ReservePanel } from "@/components/ReservePanel";
 import { SITE_TYPES, type SiteType } from "@/data/sites";
 import { PITCH_FEE } from "@/data/pricing";
 import { formatYen } from "@/lib/pricing";
+import { metaDescription } from "@/lib/meta";
 import { routeOf } from "@/lib/routes";
 import { buildMonth } from "@/lib/calendar";
 import { monthDayJa, seasonRange, SEASON, seasonPhase, toISODate } from "@/lib/season";
@@ -13,7 +14,7 @@ import { monthDayJa, seasonRange, SEASON, seasonPhase, toISODate } from "@/lib/s
 export const revalidate = 3600;
 
 const route = routeOf("/reserve");
-export const metadata: Metadata = { title: route?.title, description: route?.lede };
+export const metadata: Metadata = { title: route?.title, description: metaDescription(route?.lede) };
 
 const TYPE_ORDER: SiteType[] = ["seoto", "komore", "hidamari", "solo", "takibi"];
 
